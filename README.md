@@ -6,7 +6,11 @@ it out.
 
 ## Play
 
-Open `index.html` in a modern browser. No build step or dependencies are
+Play the live game at:
+
+**https://avyaan-bhardwaj.github.io/GAMES/**
+
+You can also open `index.html` locally in a modern browser. No build step or dependencies are
 required.
 
 ## Controls
