@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101210">
+  <title>Hollow Creek — Night Shift</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Hollow Creek home"><span class="brand-mark">H</span><span>HOLLOW CREEK <small>FIELD OPERATIONS</small></span></a>
+      <div class="case-label"><span class="live-dot"></span> CASE HC–014 <span class="divider">/</span> MAPLE STREET</div>
+      <button class="icon-button" id="soundButton" aria-label="Toggle ambient sound" title="Toggle ambient sound">♫</button>
+    </header>
+
+    <section class="briefing" id="briefing" aria-labelledby="briefingTitle">
+      <div class="briefing-art" aria-hidden="true"><div class="moon"></div><div class="house"><i></i><b></b><span></span></div><div class="tree tree-a"></div><div class="tree tree-b"></div><div class="mist mist-a"></div><div class="mist mist-b"></div></div>
+      <div class="briefing-copy">
+        <p class="eyebrow">FIELD REPORT <span>·</span> 02:17 AM <span>·</span> MAPLE STREET</p>
+        <h1 id="briefingTitle">Something stayed<br>behind.</h1>
+        <p class="briefing-text">The old Voss house has been empty for 18 years. Neighbors say the lights still move from room to room. Go in, gather evidence, and name what’s waiting there.</p>
+        <div class="briefing-details"><div><span>LOCATION</span><strong>Voss Residence</strong></div><div><span>THREAT LEVEL</span><strong class="threat">Unconfirmed</strong></div><div><span>YOUR KIT</span><strong>4 investigation tools</strong></div></div>
+        <button class="primary-button" id="startButton">BEGIN INVESTIGATION <span>→</span></button>
+        <p class="fine-print">Single-player · Headphones recommended · No signal inside</p>
+      </div>
+      <div class="briefing-stamp" aria-hidden="true">HC<br><small>FIELD<br>UNIT</small></div>
+    </section>
+
+    <section class="dashboard hidden" id="dashboard" aria-label="Investigation">
+      <div class="status-row">
+        <div class="status-item"><span class="status-icon">◷</span><div><small>TIME ON SITE</small><strong id="clock">02:17 AM</strong></div></div>
+        <div class="status-item sanity-item"><span class="status-icon">◉</span><div><small>COMPOSURE</small><strong><span id="sanityValue">100</span><span class="unit">%</span></strong></div><div class="meter"><i id="sanityMeter"></i></div></div>
+        <div class="status-item"><span class="status-icon signal-icon">⌁</span><div><small>PARANORMAL SIGNAL</small><strong id="activityLabel">LOW</strong></div><div class="signal-bars" id="signalBars" aria-label="Paranormal activity"><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="status-item objective-status"><span class="status-icon">▣</span><div><small>PRIMARY OBJECTIVE</small><strong id="objectiveStatus">Identify the entity</strong></div></div>
+      </div>
+
+      <div class="main-grid">
+        <section class="investigation-panel">
+          <div class="scene" id="scene">
+            <div class="scene-glow"></div><div class="scene-window"><span class="window-moon"></span><i></i></div><div class="scene-floor"></div><div class="scene-object object-one"></div><div class="scene-object object-two"></div><div class="scene-object object-three"></div>
+            <div class="scene-topline"><span class="location-tag"><i></i><span id="roomName">FRONT HALL</span></span><span class="weather">MAPLE STREET <b>·</b> 4°C</span></div>
+            <div class="scene-center" id="sceneMessage"><span class="scene-symbol">⌁</span><p>The house is holding its breath.</p></div>
+            <div class="scene-bottomline"><span id="roomDescription">A narrow hall. Wallpaper peels in long, damp strips.</span><span class="darkness-label" id="darknessLabel">◉ FLASHLIGHT ON</span></div>
+            <div class="hunt-overlay hidden" id="huntOverlay"><div class="hunt-warning">SIGNAL LOST</div><p>Something is moving in the dark.</p><div class="hunt-actions"><button class="quiet-button" id="hideButton">HIDE HERE</button><button class="quiet-button" id="runButton">RUN FOR THE EXIT</button></div><small>Find cover or get out. Quickly.</small></div>
+          </div>
+          <div class="map-header"><div><p class="eyebrow">FLOOR PLAN</p><h2>Voss Residence</h2></div><span class="map-hint">SELECT A ROOM TO MOVE</span></div>
+          <div class="room-map" id="roomMap" aria-label="House floor plan"></div>
+          <div class="equipment-header"><div><p class="eyebrow">FIELD KIT</p><h2>Investigation tools</h2></div><button class="flashlight-toggle active" id="flashlightButton"><span class="flashlight-glyph">◉</span><span><b>FLASHLIGHT</b><small id="flashlightStatus">ON · steady beam</small></span><span class="toggle-track"><i></i></span></button></div>
+          <div class="tool-grid" id="toolGrid"></div>
+          <div class="action-row"><p id="actionHint">Choose a tool, then take a reading in this room.</p><button class="scan-button" id="scanButton">TAKE READING <span>↗</span></button></div>
+        </section>
+
+        <aside class="caseboard">
+          <div class="board-title"><div><p class="eyebrow">INVESTIGATION LOG</p><h2>Case board</h2></div><span class="log-count" id="logCount">00</span></div>
+          <div class="board-section">
+            <div class="section-heading"><h3>Collected evidence</h3><span id="evidenceCount">0 / 3</span></div>
+            <div class="evidence-list" id="evidenceList"></div>
+          </div>
+          <div class="board-section ghost-section">
+            <div class="section-heading"><h3>Entity profile</h3><span class="unconfirmed">UNCONFIRMED</span></div>
+            <p class="profile-copy">Match your evidence to a field profile. Some entities share signs — trust the full pattern.</p>
+            <div class="ghost-list" id="ghostList"></div>
+            <button class="identify-button" id="identifyButton">SUBMIT IDENTIFICATION <span>→</span></button>
+          </div>
+          <div class="board-section notes-section">
+            <div class="section-heading"><h3>Field notes</h3><span>LIVE</span></div>
+            <div class="notes-list" id="notesList" aria-live="polite"></div>
+          </div>
+          <button class="leave-button" id="leaveButton">↗ &nbsp; LEAVE INVESTIGATION</button>
+        </aside>
+      </div>
+      <footer class="controls-footer"><span>FIELD GUIDE <b>HC / 014</b></span><span>1–4 SELECT TOOL <b>F TOGGLE LIGHT</b></span><span>STAY IN THE LIGHT. STAY TOGETHER.</span></footer>
+    </section>
+
+    <section class="result-screen hidden" id="resultScreen" aria-live="polite">
+      <div class="result-mark" id="resultMark">✓</div><p class="eyebrow" id="resultEyebrow">CASE CLOSED</p><h1 id="resultTitle">You made it out.</h1><p class="result-copy" id="resultCopy"></p><div class="result-stats" id="resultStats"></div><button class="primary-button" id="againButton">TAKE ANOTHER CASE <span>↻</span></button>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
