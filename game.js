@@ -38,6 +38,7 @@ function initCase() {
   state.sanity = 100; state.activity = 1; state.elapsed = 0; state.evidence = [];
   state.notes = []; state.visited = new Set(['hall']); state.hunt = false;
   state.scanCount = 0; state.started = true; state.ended = false;
+  $('#caseboard').classList.add('hidden');
   briefing.classList.add('hidden'); $('#resultScreen').classList.add('hidden'); dashboard.classList.remove('hidden');
   addNote('You enter the residence. The signal is faint.', false);
   render();
@@ -54,14 +55,16 @@ function render() {
   $('#activityLabel').textContent = state.activity < 2 ? 'LOW' : state.activity < 4 ? 'ELEVATED' : 'DANGEROUS';
   $('#signalBars').querySelectorAll('i').forEach((bar, index) => bar.classList.toggle('lit', index < state.activity));
   $('#flashlightButton').classList.toggle('active', state.flashlight);
-  $('#flashlightStatus').textContent = state.flashlight ? 'ON · steady beam' : 'OFF · conserve power';
-  $('#darknessLabel').textContent = state.flashlight ? '◉ FLASHLIGHT ON' : '◌ LIGHTS OUT';
+  $('#flashlightStatus').textContent = state.flashlight ? 'ON · steady' : 'OFF · lights out';
+  $('#darknessLabel').textContent = state.flashlight ? '◉ LIGHT ON' : '◌ LIGHTS OUT';
   scene.classList.toggle('light-off', !state.flashlight);
   scene.classList.toggle('haunted', state.room === state.ghostRoom && state.activity >= 3);
   $('#sceneMessage').innerHTML = sceneMessage(room);
   $('#roomMap').innerHTML = ROOMS.map((item) => `<button class="room-card ${state.room === item.id ? 'current' : ''} ${state.visited.has(item.id) ? 'visited' : ''}" data-room="${item.id}" ${state.hunt ? 'disabled' : ''}><span class="room-card-name">${item.name}</span><small>${state.visited.has(item.id) ? 'VISITED' : 'UNEXPLORED'}${item.cover ? ' · COVER' : ''}</small></button>`).join('');
   $('#toolGrid').innerHTML = TOOLS.map((tool, index) => `<button class="tool-card ${state.selectedTool === tool.id ? 'selected' : ''} ${state.evidence.includes(tool.evidence) ? 'found' : ''}" data-tool="${tool.id}" ${state.hunt ? 'disabled' : ''}><kbd>${index + 1}</kbd><span class="tool-icon">${tool.icon}</span><strong>${tool.name}</strong><small>${tool.sub}</small></button>`).join('');
   $('#evidenceCount').textContent = `${state.evidence.length} / 3`;
+  $('#caseFileCount').textContent = `${state.evidence.length}/3`;
+  $('#mobileCaseButton').querySelector('span').textContent = `${state.evidence.length} / 3`;
   $('#evidenceList').innerHTML = state.evidence.length ? state.evidence.map((clue) => `<div class="evidence-item"><i>✳</i><strong>${clue}</strong><small>CONFIRMED</small></div>`).join('') : '<div class="evidence-empty">No evidence logged yet.<br>Take readings in different rooms.</div>';
   $('#ghostList').innerHTML = ENTITIES.map((entity) => {
     const missing = entity.clues.filter((clue) => !state.evidence.includes(clue));
@@ -70,7 +73,6 @@ function render() {
   }).join('');
   $('#notesList').innerHTML = state.notes.map((note) => `<div class="note ${note.alert ? 'alert' : ''}"><time>${note.time}</time>${note.text}</div>`).join('');
   $('#logCount').textContent = String(state.notes.length).padStart(2, '0');
-  $('#objectiveStatus').textContent = state.evidence.length >= 3 ? 'Evidence gathered' : 'Identify the entity';
   $('#actionHint').textContent = state.selectedTool === 'spirit' ? 'Spirit Box works best with the flashlight off.' : 'Take readings in the room where the signal is strongest.';
   $('#huntOverlay').classList.toggle('hidden', !state.hunt);
   $('#scanButton').disabled = state.hunt;
@@ -186,7 +188,7 @@ function identify() {
     return;
   }
   if (state.selectedEntity === state.entity.id) {
-    endCase(true, `${state.entity.name} confirmed. The evidence fits the pattern. You leave the Voss residence with the case closed.`);
+    endCase(true, `${state.entity.name} confirmed. The evidence fits the pattern. You leave the Haunted Residence with the case closed.`);
   } else {
     endCase(false, `Incorrect identification. The presence was a ${state.entity.name}. The remaining evidence pointed to the truth.`);
   }
@@ -248,9 +250,17 @@ $('#identifyButton').addEventListener('click', identify);
 $('#leaveButton').addEventListener('click', leaveSite);
 $('#hideButton').addEventListener('click', () => escape(true));
 $('#runButton').addEventListener('click', () => escape(false));
+const caseboard = $('#caseboard');
+function toggleCaseFile(open) {
+  caseboard.classList.toggle('hidden', !open);
+}
+$('#caseFileButton').addEventListener('click', () => toggleCaseFile(true));
+$('#mobileCaseButton').addEventListener('click', () => toggleCaseFile(true));
+$('#closeCaseFile').addEventListener('click', () => toggleCaseFile(false));
 $('#soundButton').addEventListener('click', toggleSound);
 document.addEventListener('keydown', (event) => {
   if (!state.started || state.ended || event.target.matches('input, textarea, select')) return;
+  if (event.key === 'Escape' && !caseboard.classList.contains('hidden')) toggleCaseFile(false);
   const number = Number(event.key);
   if (number >= 1 && number <= TOOLS.length && !state.hunt) { state.selectedTool = TOOLS[number - 1].id; render(); }
   if (event.key.toLowerCase() === 'f' && !state.hunt) $('#flashlightButton').click();
